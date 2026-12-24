@@ -90,7 +90,7 @@ document.addEventListener('keydown',e=>{
 function choose(code){
   lang=code==='en'?'en':'tr';
   document.documentElement.lang=lang;
-  document.title=local(['Ümit Yeke — Full-Stack & Mobil Geliştirici','Ümit Yeke — Full-Stack & Mobile Developer']);
+  document.title=local(['Ümit Yeke — Girişimci ve Yazılım Mimarı','Ümit Yeke — Entrepreneur and Software Architect']);
   for (const [key,attr] of [['en','textContent'],['alt','alt'],['label','aria-label']]) {
     for (const node of $$('[data-'+key+']')){
       if(!node.hasAttribute('data-native'))node.dataset.native=attr==='textContent'?node.textContent:node.getAttribute(attr);
@@ -122,3 +122,23 @@ function track(){
   }
 }
 window.addEventListener('scroll',track,{passive:true});track();
+
+const credentials=$('.certificates');
+const more=document.createElement('button');
+more.className='more-credentials';
+credentials.id='cert-list';
+more.setAttribute('aria-controls',credentials.id);
+function updateCredentials(){
+  const expanded=credentials.classList.contains('show-all');
+  more.setAttribute('aria-expanded',String(expanded));
+  const count=credentials.children.length-6;
+  more.textContent=expanded ? local(['Daha az göster ↑','Show less ↑']) : local([count+' kayıt daha göster ↓','Show '+count+' more ↓']);
+}
+credentials.after(more);
+more.onclick=()=>{
+  credentials.classList.toggle('show-all');
+  updateCredentials();
+  if(!credentials.classList.contains('show-all'))more.scrollIntoView({block:'center'});
+};
+updateCredentials();
+$$('[data-lang]').forEach(b=>b.addEventListener('click',updateCredentials));
